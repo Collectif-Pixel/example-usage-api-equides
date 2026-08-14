@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>API Équidés: exemple</title>
+    <meta
+      name="description"
+      content="Explorer la généalogie de 4,4 millions d'équidés : autocomplétion, ascendance et descendance en graphe, sur l'API Équidés."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%8E%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="entete">
+      <div class="marque">
+        <span class="pastille">API</span>
+        <div>
+          <strong>Équidés</strong>
+          <span class="sous-titre">4 446 638 fiches · sans clé</span>
+        </div>
+      </div>
+
+      <div class="champ" role="search">
+        <svg class="loupe" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-4-4" />
+        </svg>
+        <input
+          id="recherche"
+          type="text"
+          role="combobox"
+          aria-expanded="false"
+          aria-controls="suggestions"
+          aria-autocomplete="list"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Chercher un équidé…"
+          aria-label="Nom de l'équidé"
+        />
+        <kbd class="raccourci">/</kbd>
+        <ul id="suggestions" role="listbox" aria-label="Suggestions"></ul>
+      </div>
+
+      <a class="lien-doc" href="https://docs.api-equides.org">documentation ↗</a>
+    </header>
+
+    <main>
+      <section class="scene">
+        <div class="carte graphe-carte">
+          <div class="graphe-tete">
+            <div class="legende">
+              <span class="puce sujet"></span>sujet
+              <span class="puce male"></span>mâle
+              <span class="puce femelle"></span>femelle
+              <span class="puce inconnu"></span>sexe inconnu
+              <span class="puce creuse"></span>descendance
+            </div>
+            <div class="reglages">
+              <label>
+                Ascendance
+                <select id="ascendance">
+                  <option value="2">2</option>
+                  <option value="3" selected>3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                </select>
+              </label>
+              <label>
+                Descendance
+                <select id="descendance">
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                </select>
+              </label>
+              <label>
+                Produits
+                <select id="produits">
+                  <option value="4">4</option>
+                  <option value="8" selected>8</option>
+                  <option value="16">16</option>
+                </select>
+              </label>
+              <button id="recentrer" type="button" title="Recadrer le graphe">⌖</button>
+            </div>
+          </div>
+
+          <div class="toile-cadre">
+            <canvas id="toile"></canvas>
+            <p class="accueil" id="accueil">
+              Cherchez un nom pour ouvrir sa généalogie.<br />
+              <span
+                >glisser pour déplacer · molette pour zoomer · clic sur un nœud pour l'explorer</span
+              >
+            </p>
+          </div>
+
+          <p class="couverture" id="couverture"></p>
+        </div>
+
+        <aside class="carte fiche" id="fiche" hidden>
+          <header class="fiche-tete">
+            <h1 id="nom"></h1>
+            <a id="source" class="lien-source" rel="noreferrer">fiche IFCE ↗</a>
+          </header>
+          <div id="etiquettes" class="etiquettes"></div>
+          <dl id="attributs" class="attributs"></dl>
+
+          <section class="bloc" id="bloc-filiation" hidden>
+            <h2>Filiation</h2>
+            <ul id="parents" class="parents"></ul>
+            <p id="filiation" class="filiation"></p>
+          </section>
+
+          <section class="bloc" id="bloc-performances" hidden>
+            <h2>Performances</h2>
+            <div id="performances"></div>
+          </section>
+
+          <details class="brut">
+            <summary>Réponse de l'API</summary>
+            <pre id="json"></pre>
+          </details>
+
+          <p class="message" id="message"></p>
+        </aside>
+      </section>
+
+      <section class="journal">
+        <header class="journal-tete">
+          <h2>Journal réseau</h2>
+          <span class="indice-journal">chaque appel et sa durée, du plus récent au plus ancien</span>
+        </header>
+        <ol id="appels" class="appels">
+          <li class="vide">Aucun appel pour l'instant.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="pied">
+      Exemple d'intégration ·
+      <a href="https://github.com/Collectif-Pixel/api-equides">code de l'API</a> · service
+      indépendant, non affilié à l'IFCE
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
